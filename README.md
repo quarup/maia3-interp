@@ -10,20 +10,20 @@ This is a suite of mechanistic interpretability ("mech interp") experiments on t
 
 **Goal**: explain why Maia-3 chooses each move when simulating players of different ratings. The rating is an input, so the same network can be asked what a 1100 player and a 1900 player would do in the same position.
 
-**Chess lines**, or sequences of moves, matter more the stronger the player being simulated. Maia-3 is trained to predict human moves and runs no search such as alpha-beta when it plays, so any looking ahead has to happen inside one forward pass of the transformer. Part 3 asks whether it does.
-
 **Visualization**: Maia-3 is easy to visualize. Its 64 tokens are the 64 squares, so every activation and every attention head can be drawn on a board.
 
 **Size**: The smallest model (5M parameters, 8 layers of 8 heads) runs in milliseconds on a laptop CPU.
+
+**Chess lines**, or sequences of moves, matter more the stronger the player being simulated. Maia-3 is trained to predict human moves and runs no search such as alpha-beta when it plays, so any looking ahead has to happen inside one forward pass of the transformer. Part 3 asks whether it does.
 
 ## Highlights
 
 All on the smallest model, `maia3-5m`, unless stated. Each links to the notebook that shows it.
 
-- **A knight fork is carried by one attention edge.** The model's reasons for the move arrive on the knight's destination square as three separate edges in three blocks: that a knight can go there, that it is check, and last, that it attacks the queen ([2](notebooks/concepts/2_ablation_patching_steering.ipynb), [3](notebooks/concepts/3_attention.ipynb), [13](notebooks/concepts/13_information_flow.ipynb)).
-- **The right move for a different reason than a commentator would give.** In a position from a real game, Maia-3 at a 2500 rating declines a pawn that it takes at 1300. Taking it allows a mate in four, but that is not why the model declines. Playing the other side, it begins the mate 29% of the time and plays it to the end about once in two thousand games. With the mating rook moved so that no mate exists, its choice is unchanged (19% for the capture, 65% for the better move). The squares its choice depends on are the ones a simpler threat attacks ([13](notebooks/concepts/13_information_flow.ipynb)).
-- **A forced line shows up in the choice of its first move.** In a mate in two that starts with a sacrifice, the bishop that guards the mating square, which the first move does not use, sends one of the strongest edges on the board. In a second one, hiding the rook that guards the mating square from the rest of the board takes the sacrifice from 35% to 12% ([13](notebooks/concepts/13_information_flow.ipynb)).
-- **The activations mark mates that the model does not play.** A small probe finds the mating move in 94% of mate-in-2 puzzles where the model's own move does in 75%. Most of that lead is an effect of puzzles: the probe also fires on winning tactics that are not mates. Retrained on positions from games, on mates that human players missed its top move mates in 62% of positions against 38% to 40% for the model's ([11](notebooks/concepts/11_lookahead.ipynb), [12](notebooks/concepts/12_mate_detector.ipynb)).
+- **Understanding how Maia finds a fork.** The move forks king and queen. Its reasons reach the knight's destination square one at a time, in three different blocks ([2](notebooks/concepts/2_ablation_patching_steering.ipynb), [3](notebooks/concepts/3_attention.ipynb), [13](notebooks/concepts/13_information_flow.ipynb)).
+- **Moves with human reasoning.** On our study case, Maia-3 at a 2500 chooses the better move than at 1300 ELO. Stockfish reveals a mate in four, but Maia-3 simulating a humans chose it based on point and positional advantage ([13](notebooks/concepts/13_information_flow.ipynb)).
+- **Weaker players watch the last move; stronger ones see what is hanging.** On identical positions, features for "the opponent's last move landed here" fire less when Maia-3 plays as a 1900 than as an 1100, and features for "their piece here is attacked and undefended" fire more ([7](notebooks/concepts/7_rating_contrast.ipynb)).
+- **The activations mark mates that the model does not play.** On mates that human players missed in real games, a small probe on the activations picks a mating move in 62% of positions; the model's own move does in 38% to 40% ([11](notebooks/concepts/11_lookahead.ipynb), [12](notebooks/concepts/12_mate_detector.ipynb)).
 - **A negative result.** The standard attribution graph, with normalisation frozen, adds up exactly and does not predict what removing a feature does on this post-norm model ([6](notebooks/concepts/6_attribution_graphs.ipynb)).
 
 ## Scope and limits
@@ -31,6 +31,12 @@ All on the smallest model, `maia3-5m`, unless stated. Each links to the notebook
 - Almost everything is measured on the 5M model. Notebook 8 compares it with the 23M one; the 79M model is not studied.
 - Several results are about one position: the fork, the two mates and the case study of notebook 13. Each notebook says which of its results come from a sample and which from a single board.
 - A probe shows that something can be read from the activations, not that the model uses it. Where a claim is about use, it rests on an intervention.
+
+## Disclaimer
+
+I leaned on Claude Code as my research and coding assistant. I chose the questions and the positions, directed the experiments and reviewed the results.
+
+This work has **not** been peer-reviewed or battle-tested. I humbly welcome corrections and contributions.
 
 ## Experiments
 
@@ -114,7 +120,5 @@ Models: `maia3-5m` (8 layers × 8 heads, a laptop CPU is enough), `maia3-23m` (8
 ## About
 
 This is an independent project. It is not affiliated with the University of Toronto CSSLab, whose model and code it studies and depends on.
-
-I built it with [Claude Code](https://claude.com/claude-code), Anthropic's coding agent, as a pair programmer. I chose the questions and the positions, directed the experiments and reviewed the results; Claude wrote most of the code and text under that direction, as the commit history shows.
 
 The code here is MIT licensed. [CSSLab/maia3](https://github.com/CSSLab/maia3) is AGPL-3 and is used as a dependency, not copied. Corrections and questions are welcome: open an issue, or reach me on [LinkedIn](https://www.linkedin.com/in/quarup/).
