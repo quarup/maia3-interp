@@ -91,7 +91,7 @@ This work has **not** been peer-reviewed. Corrections and contributions are welc
 
 Notebook 13's method is not new. It applies ideas from work on language models to a chess model small enough to measure exhaustively, and draws the result on the board.
 
-- **This model.** Monroe, Eilender, Chalmers, Tang and Anderson, [*Chessformer: A Unified Architecture for Chess Modeling*](https://arxiv.org/abs/2605.19091), ICLR 2026.
+- **The Maia-3 model.** Monroe, Eilender, Chalmers, Tang and Anderson, [*Chessformer: A Unified Architecture for Chess Modeling*](https://arxiv.org/abs/2605.19091), ICLR 2026.
 - **Look-ahead in a chess network.** Jenner, Kapur, Georgiev, Allen, Emmons and Russell, [*Evidence of Learned Look-Ahead in a Chess-Playing Neural Network*](https://arxiv.org/abs/2406.00877), 2024, on Leela Chess Zero. Notebooks 11 to 13 ask related questions of Maia-3. McGrath et al., [*Acquisition of Chess Knowledge in AlphaZero*](https://arxiv.org/abs/2111.09259), 2021, is the classic probing study.
 - **Interventions on attention edges.** Geva, Bastings, Filippova and Globerson, [*Dissecting Recall of Factual Associations in Auto-Regressive Language Models*](https://arxiv.org/abs/2304.14767), EMNLP 2023, block attention between token positions and measure the effect, which is what notebook 13 does between squares.
 - **Information flow as a graph.** Ferrando and Voita, [*Information Flow Routes: Automatically Interpreting Language Models at Scale*](https://arxiv.org/abs/2403.00824), 2024. Abnar and Zuidema, [*Quantifying Attention Flow in Transformers*](https://arxiv.org/abs/2005.00928), 2020, is the earlier version built on attention weights alone.
