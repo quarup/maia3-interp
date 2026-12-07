@@ -1,0 +1,28 @@
+[project]
+name = "maia3-interp"
+version = "0.1.0"
+description = "Mechanistic interpretability on Maia-3: concept notebooks and their shared library"
+requires-python = ">=3.11"
+dependencies = [
+  "maia3 @ https://github.com/CSSLab/maia3/archive/1e13597c42d4858b7cfd7cfdae01e297263364b2.zip",
+  "chessformer_lens>=3.2",
+  "torch>=2.4",
+  "numpy",
+  "chess",
+  "matplotlib",
+  "pandas",
+  "huggingface-hub",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter", "ipykernel", "nbformat"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["maia3_interp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

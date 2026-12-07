@@ -1,0 +1,9 @@
+# Maia-3 inference code is not on PyPI; pin the commit chessformer_lens was built against.
+https://github.com/CSSLab/maia3/archive/1e13597c42d4858b7cfd7cfdae01e297263364b2.zip
+chessformer_lens>=3.2
+torch>=2.4
+numpy
+chess
+matplotlib
+pandas
+huggingface-hub

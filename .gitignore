@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Notebook / experiment outputs
+.ipynb_checkpoints/
+activations/
+figures/
+*.npz
+*.pt
+*.pth
+
+# Model caches
+.cache/
+huggingface/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+
+# Cached positions, puzzles and trained dictionaries
+data/
+.pytest_cache/
+*.egg-info/
