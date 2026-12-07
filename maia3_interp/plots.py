@@ -65,7 +65,7 @@ def flow_board(ax, board: chess.Board, edges=None, heat=None, *, n_arrows=8, edg
     e = torch.as_tensor(edges).detach().float().cpu()
     top = float(edge_max or e.abs().max() or 1.0)
     xy = lambda s: (chess.square_file(real_square(int(s), board.turn)), chess.square_rank(real_square(int(s), board.turn)))
-    for flat in reversed(e.abs().flatten().topk(n_arrows).indices.tolist()):     # the largest drawn last, on top
+    for flat in e.abs().flatten().topk(n_arrows).indices.tolist():     # the largest drawn first, so smaller ones lie on top
         i, j = divmod(flat, 64)
         v = float(e[i, j])
         share = min(1.0, abs(v) / top)

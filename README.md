@@ -12,63 +12,50 @@ This is a suite of mechanistic interpretability ("mech interp") experiments on t
 
 ## Experiments
 
-**Part 1: the basic tools.** Read these in order.
-
 <table>
-<tr><td valign="top">1</td><td><b><a href="notebooks/concepts/1_activations_probes_logit_lens.ipynb">Activations, probes, logit lens</a></b>: What is stored where?<br><br>
-<sub>The move the model would play if it stopped after each block. It settles on the knight fork (Nf6+) only in the last one.</sub><br>
-<a href="notebooks/concepts/1_activations_probes_logit_lens.ipynb"><img src="docs/images/readme/01_logit_lens.png" width="520" alt="The move the model would play if it stopped after each block. It settles on the knight fork (Nf6+) only in the last one."></a></td></tr>
-<tr><td valign="top">2</td><td><b><a href="notebooks/concepts/2_ablation_patching_steering.ipynb">Ablation, patching, steering</a></b>: What does the model actually use?<br><br>
-<sub>Patching a single attention head (layer 7, head 7) into a corrupted position restores most of the model's preference for the fork.</sub><br>
-<a href="notebooks/concepts/2_ablation_patching_steering.ipynb"><img src="docs/images/readme/02_head_patching.png" width="400" alt="Patching a single attention head (layer 7, head 7) into a corrupted position restores most of the model&#x27;s preference for the fork."></a></td></tr>
-<tr><td valign="top">3</td><td><b><a href="notebooks/concepts/3_attention.ipynb">Attention</a></b>: Where does a head look, and what does it move?<br><br>
-<sub>That head's attention from the square the knight is going to: most of it lands on the queen the knight will fork.</sub><br>
-<a href="notebooks/concepts/3_attention.ipynb"><img src="docs/images/readme/03_fork_head.png" width="280" alt="That head&#x27;s attention from the square the knight is going to: most of it lands on the queen the knight will fork."></a></td></tr>
-<tr><td valign="top">4</td><td><b><a href="notebooks/concepts/4_superposition_and_saes.ipynb">Superposition and sparse autoencoders</a></b>: What are the units of representation?<br><br>
-<sub>A sparse autoencoder feature that fires on the opponent's queen.</sub><br>
-<a href="notebooks/concepts/4_superposition_and_saes.ipynb"><img src="docs/images/readme/04_sae_feature.png" width="260" alt="A sparse autoencoder feature that fires on the opponent&#x27;s queen."></a></td></tr>
-<tr><td valign="top">5</td><td><b><a href="notebooks/concepts/5_transcoders.ipynb">Transcoders</a></b>: What does a layer compute, feature by feature?<br><br>
-<sub>The effect each transcoder feature is predicted to have on the move, against the effect of actually removing it. They agree.</sub><br>
-<a href="notebooks/concepts/5_transcoders.ipynb"><img src="docs/images/readme/05_attribution_vs_ablation.png" width="320" alt="The effect each transcoder feature is predicted to have on the move, against the effect of actually removing it. They agree."></a></td></tr>
-</table>
-
-**Part 2: putting them to work.** Each builds on part 1; they are mostly independent of one another.
-
-<table>
-<tr><td valign="top">6</td><td><b><a href="notebooks/concepts/6_attribution_graphs.ipynb">Attribution graphs</a></b>: How do features in all the layers combine into a move?<br><br>
-<sub>The score of the fork, split by the square each feature sits on: the knight, its destination, and the king and queen it attacks.</sub><br>
-<a href="notebooks/concepts/6_attribution_graphs.ipynb"><img src="docs/images/readme/06_score_by_square.png" width="300" alt="The score of the fork, split by the square each feature sits on: the knight, its destination, and the king and queen it attacks."></a></td></tr>
-<tr><td valign="top">7</td><td><b><a href="notebooks/concepts/7_rating_contrast.ipynb">Rating contrast</a></b>: What changes when the same position is played at another rating?<br><br>
-<sub>Features that encode nothing but the player's rating: some fire for weak players, others for strong ones.</sub><br>
-<a href="notebooks/concepts/7_rating_contrast.ipynb"><img src="docs/images/readme/07_rating_features.png" width="400" alt="Features that encode nothing but the player&#x27;s rating: some fire for weak players, others for strong ones."></a></td></tr>
-<tr><td valign="top">8</td><td><b><a href="notebooks/concepts/8_scaling_up.ipynb">Scaling up</a></b>: What does a bigger model change?<br><br>
-<sub>How well a single SAE feature captures each chess concept, in a small model and a larger one.</sub><br>
-<a href="notebooks/concepts/8_scaling_up.ipynb"><img src="docs/images/readme/08_sae_two_models.png" width="540" alt="How well a single SAE feature captures each chess concept, in a small model and a larger one."></a></td></tr>
-<tr><td valign="top">9</td><td><b><a href="notebooks/concepts/9_crosscoders.ipynb">Crosscoders</a></b>: Which features do two models share?<br><br>
-<sub>Features a crosscoder finds in both models (grey) or in only one (red, blue), by how well each model's activations predict them.</sub><br>
-<a href="notebooks/concepts/9_crosscoders.ipynb"><img src="docs/images/readme/09_crosscoder_one_sided.png" width="330" alt="Features a crosscoder finds in both models (grey) or in only one (red, blue), by how well each model&#x27;s activations predict them."></a></td></tr>
-<tr><td valign="top">10</td><td><b><a href="notebooks/concepts/10_natural_language_autoencoders.ipynb">Natural language autoencoders, in miniature</a></b>: Can an activation be explained in words, and do the words stay true?<br><br>
-<sub>Explaining activations in words: training for reconstruction alone (red) makes the explanations less true.</sub><br>
-<a href="notebooks/concepts/10_natural_language_autoencoders.ipynb"><img src="docs/images/readme/10_nla_truthfulness.png" width="400" alt="Explaining activations in words: training for reconstruction alone (red) makes the explanations less true."></a></td></tr>
-</table>
-
-**Part 3: lines.** Forced sequences of moves (short mates) instead of single moves. Read 11 first.
-
-<table>
-<tr><td valign="top">11</td><td><b><a href="notebooks/concepts/11_lookahead.ipynb">Look-ahead</a></b>: Does the model see the line, not only the move?<br><br>
-<sub>A mate the model's own move (orange) misses, found by a probe on its activations (green).</sub><br>
-<a href="notebooks/concepts/11_lookahead.ipynb"><img src="docs/images/readme/11_probe_vs_policy.png" width="280" alt="A mate the model&#x27;s own move (orange) misses, found by a probe on its activations (green)."></a></td></tr>
-<tr><td valign="top">12</td><td><b><a href="notebooks/concepts/12_mate_detector.ipynb">A mate detector</a></b>: Does notebook 11's mate probe hold up outside puzzles, what should it be trained on, and should mate within 1, 2 and 3 share one probe?<br><br>
-<sub>A mate a human player missed in a real game. Orange: the move played. Green: the detector's move.</sub><br>
-<a href="notebooks/concepts/12_mate_detector.ipynb"><img src="docs/images/readme/12_missed_mate.png" width="280" alt="A mate a human player missed in a real game. Orange: the move played. Green: the detector&#x27;s move."></a></td></tr>
-</table>
-
-**Part 4: the whole computation of one move.** Needs notebooks 2 and 3 only.
-
-<table>
-<tr><td valign="top">13</td><td><b><a href="notebooks/concepts/13_information_flow.ipynb">Information flow</a></b>: Which square told which, block by block, and did the move depend on it?<br><br>
-<sub>The decisive step for the fork: the knight's destination square reads the queen's square through one attention edge.</sub><br>
-<a href="notebooks/concepts/13_information_flow.ipynb"><img src="docs/images/readme/13_information_flow.png" width="320" alt="The decisive step for the fork: the knight&#x27;s destination square reads the queen&#x27;s square through one attention edge."></a></td></tr>
+<tr><td colspan="2"><br><b>Part 1: the basic tools.</b> Read these in order.</td></tr>
+<tr><td valign="top">1</td><td><b><a href="notebooks/concepts/1_activations_probes_logit_lens.ipynb">Activations, probes, logit lens</a></b>: What is stored where?
+<p align="center"><sub>The move the model would play if it stopped after each block. It settles on the knight fork (Nf6+) only in the last one.</sub><br>
+<a href="notebooks/concepts/1_activations_probes_logit_lens.ipynb"><img src="docs/images/readme/01_logit_lens.png" width="520" alt="The move the model would play if it stopped after each block. It settles on the knight fork (Nf6+) only in the last one."></a></p></td></tr>
+<tr><td valign="top">2</td><td><b><a href="notebooks/concepts/2_ablation_patching_steering.ipynb">Ablation, patching, steering</a></b>: What does the model actually use?
+<p align="center"><sub>Patching a single attention head (layer 7, head 7) into a corrupted position restores most of the model's preference for the fork.</sub><br>
+<a href="notebooks/concepts/2_ablation_patching_steering.ipynb"><img src="docs/images/readme/02_head_patching.png" width="400" alt="Patching a single attention head (layer 7, head 7) into a corrupted position restores most of the model&#x27;s preference for the fork."></a></p></td></tr>
+<tr><td valign="top">3</td><td><b><a href="notebooks/concepts/3_attention.ipynb">Attention</a></b>: Where does a head look, and what does it move?
+<p align="center"><sub>That head's attention from the square the knight is going to: most of it lands on the queen the knight will fork.</sub><br>
+<a href="notebooks/concepts/3_attention.ipynb"><img src="docs/images/readme/03_fork_head.png" width="280" alt="That head&#x27;s attention from the square the knight is going to: most of it lands on the queen the knight will fork."></a></p></td></tr>
+<tr><td valign="top">4</td><td><b><a href="notebooks/concepts/4_superposition_and_saes.ipynb">Superposition and sparse autoencoders</a></b>: What are the units of representation?
+<p align="center"><sub>A sparse autoencoder feature that fires on the opponent's queen.</sub><br>
+<a href="notebooks/concepts/4_superposition_and_saes.ipynb"><img src="docs/images/readme/04_sae_feature.png" width="260" alt="A sparse autoencoder feature that fires on the opponent&#x27;s queen."></a></p></td></tr>
+<tr><td valign="top">5</td><td><b><a href="notebooks/concepts/5_transcoders.ipynb">Transcoders</a></b>: What does a layer compute, feature by feature?
+<p align="center"><sub>The effect each transcoder feature is predicted to have on the move, against the effect of actually removing it. They agree.</sub><br>
+<a href="notebooks/concepts/5_transcoders.ipynb"><img src="docs/images/readme/05_attribution_vs_ablation.png" width="320" alt="The effect each transcoder feature is predicted to have on the move, against the effect of actually removing it. They agree."></a></p></td></tr>
+<tr><td colspan="2"><br><b>Part 2: putting them to work.</b> Each builds on part 1; they are mostly independent of one another.</td></tr>
+<tr><td valign="top">6</td><td><b><a href="notebooks/concepts/6_attribution_graphs.ipynb">Attribution graphs</a></b>: How do features in all the layers combine into a move?
+<p align="center"><sub>The score of the fork, split by the square each feature sits on: the knight, its destination, and the king and queen it attacks.</sub><br>
+<a href="notebooks/concepts/6_attribution_graphs.ipynb"><img src="docs/images/readme/06_score_by_square.png" width="300" alt="The score of the fork, split by the square each feature sits on: the knight, its destination, and the king and queen it attacks."></a></p></td></tr>
+<tr><td valign="top">7</td><td><b><a href="notebooks/concepts/7_rating_contrast.ipynb">Rating contrast</a></b>: What changes when the same position is played at another rating?
+<p align="center"><sub>Features that encode nothing but the player's rating: some fire for weak players, others for strong ones.</sub><br>
+<a href="notebooks/concepts/7_rating_contrast.ipynb"><img src="docs/images/readme/07_rating_features.png" width="400" alt="Features that encode nothing but the player&#x27;s rating: some fire for weak players, others for strong ones."></a></p></td></tr>
+<tr><td valign="top">8</td><td><b><a href="notebooks/concepts/8_scaling_up.ipynb">Scaling up</a></b>: What does a bigger model change?
+<p align="center"><sub>How well a single SAE feature captures each chess concept, in a small model and a larger one.</sub><br>
+<a href="notebooks/concepts/8_scaling_up.ipynb"><img src="docs/images/readme/08_sae_two_models.png" width="540" alt="How well a single SAE feature captures each chess concept, in a small model and a larger one."></a></p></td></tr>
+<tr><td valign="top">9</td><td><b><a href="notebooks/concepts/9_crosscoders.ipynb">Crosscoders</a></b>: Which features do two models share?
+<p align="center"><sub>Features a crosscoder finds in both models (grey) or in only one (red, blue), by how well each model's activations predict them.</sub><br>
+<a href="notebooks/concepts/9_crosscoders.ipynb"><img src="docs/images/readme/09_crosscoder_one_sided.png" width="330" alt="Features a crosscoder finds in both models (grey) or in only one (red, blue), by how well each model&#x27;s activations predict them."></a></p></td></tr>
+<tr><td valign="top">10</td><td><b><a href="notebooks/concepts/10_natural_language_autoencoders.ipynb">Natural language autoencoders, in miniature</a></b>: Can an activation be explained in words, and do the words stay true?
+<p align="center"><sub>Explaining activations in words: training for reconstruction alone (red) makes the explanations less true.</sub><br>
+<a href="notebooks/concepts/10_natural_language_autoencoders.ipynb"><img src="docs/images/readme/10_nla_truthfulness.png" width="400" alt="Explaining activations in words: training for reconstruction alone (red) makes the explanations less true."></a></p></td></tr>
+<tr><td colspan="2"><br><b>Part 3: lines.</b> Forced sequences of moves (short mates) instead of single moves. Read 11 first.</td></tr>
+<tr><td valign="top">11</td><td><b><a href="notebooks/concepts/11_lookahead.ipynb">Look-ahead</a></b>: Does the model see the line, not only the move?
+<p align="center"><sub>A mate the model's own move (orange) misses, found by a probe on its activations (green).</sub><br>
+<a href="notebooks/concepts/11_lookahead.ipynb"><img src="docs/images/readme/11_probe_vs_policy.png" width="280" alt="A mate the model&#x27;s own move (orange) misses, found by a probe on its activations (green)."></a></p></td></tr>
+<tr><td valign="top">12</td><td><b><a href="notebooks/concepts/12_mate_detector.ipynb">A mate detector</a></b>: Does notebook 11's mate probe hold up outside puzzles, what should it be trained on, and should mate within 1, 2 and 3 share one probe?
+<p align="center"><sub>A mate a human player missed in a real game. Orange: the move played. Green: the detector's move.</sub><br>
+<a href="notebooks/concepts/12_mate_detector.ipynb"><img src="docs/images/readme/12_missed_mate.png" width="280" alt="A mate a human player missed in a real game. Orange: the move played. Green: the detector&#x27;s move."></a></p></td></tr>
+<tr><td colspan="2"><br><b>Part 4: the whole computation of one move.</b> Needs notebooks 2 and 3 only.</td></tr>
+<tr><td valign="top">13</td><td><b><a href="notebooks/concepts/13_information_flow.ipynb">Information flow</a></b>: Which square told which, block by block, and did the move depend on it?
+<p align="center"><sub>The decisive step for the fork: the knight's destination square reads the queen's square through one attention edge.</sub><br>
+<a href="notebooks/concepts/13_information_flow.ipynb"><img src="docs/images/readme/13_information_flow.png" width="320" alt="The decisive step for the fork: the knight&#x27;s destination square reads the queen&#x27;s square through one attention edge."></a></p></td></tr>
 </table>
 
 ## Setup
