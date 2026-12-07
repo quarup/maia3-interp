@@ -73,8 +73,21 @@ UNCOVERED_ROOK = Position(
                 "f4h5 c8g4 c7g7 h7h8 g7g4 e5d4".split()),
     played="h5f6", self_elo=1193, oppo_elo=1159)
 
+# Two mate-in-2 puzzles from the Lichess puzzle database, each with the one move of history the
+# database gives. Notebook 13 uses them for a forced line. In both, a knight is sacrificed with
+# check and a pawn takes it.
+
+# Puzzle 0c3Gu (https://lichess.org/training/0c3Gu). Black to move: 28...Nf3+ 29.gxf3 Qg1#. The
+# pawn's capture opens the g-file, and the queen mates on g1, a square that was empty all along.
+# maia3-5m's first choice at every rating (about a third to 40%).
+OPENED_FILE = Position("opened_file", "6k1/2QR2p1/p6p/5pq1/5N1n/P3P2P/5PP1/1r5K w - - 0 28", moves=("h1h2",), played="h4f3")
+
+# Puzzle 3Of9M (https://lichess.org/training/3Of9M). White to move: 27.Nh6+ gxh6 28.Qg7#. Here the
+# queen mates on the square the pawn left, and the knight stood between the queen and that square.
+VACATED_SQUARE = Position("vacated_square", "r2rq2k/1p1bQNpp/p3p3/8/5P2/1P6/PB4PP/5R1K b - - 8 26", moves=("h8g8",), played="f7h6")
+
 # Unconfirmed: the numbers this position was recorded with did not reproduce, so the FEN is
 # probably wrong. Do not use. See CLAUDE.md, "Test positions".
 DOC_FIXTURE = Position("doc_fixture_unconfirmed", "2kr3r/ppB1bp1p/5q2/n2P4/8/2P3Q1/PP3PPP/R4RK1 b - - 0 1")
 
-POSITIONS = {p.name: p for p in (*FORKS, DANGEROUS_TRADE, UNCOVERED_ROOK, DOC_FIXTURE)}
+POSITIONS = {p.name: p for p in (*FORKS, DANGEROUS_TRADE, UNCOVERED_ROOK, OPENED_FILE, VACATED_SQUARE, DOC_FIXTURE)}
