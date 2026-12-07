@@ -20,9 +20,9 @@ This is a suite of mechanistic interpretability ("mech interp") experiments on t
 
 All on the smallest model, `maia3-5m`, unless stated. Each links to the notebook that shows it.
 
-- **Understanding how Maia finds a fork.** The move forks king and queen. Its reasons reach the knight's destination square one at a time, in three different blocks ([2](notebooks/concepts/2_ablation_patching_steering.ipynb), [3](notebooks/concepts/3_attention.ipynb), [13](notebooks/concepts/13_information_flow.ipynb)).
-- **Moves with human reasoning.** On our study case, Maia-3 at a 2500 chooses the better move than at 1300 ELO. Stockfish reveals a mate in four, but Maia-3 simulating a humans chose it based on point and positional advantage ([13](notebooks/concepts/13_information_flow.ipynb)).
-- **Weaker players watch the last move; stronger ones see what is hanging.** On identical positions, features for "the opponent's last move landed here" fire less when Maia-3 plays as a 1900 than as an 1100, and features for "their piece here is attacked and undefended" fire more ([7](notebooks/concepts/7_rating_contrast.ipynb)).
+- **A fork is assembled in three steps.** The move forks king and queen. Its reasons reach the knight's destination square one at a time, in three different blocks ([2](notebooks/concepts/2_ablation_patching_steering.ipynb), [3](notebooks/concepts/3_attention.ipynb), [13](notebooks/concepts/13_information_flow.ipynb)).
+- **The right move, for a different reason.** In a position from a real game, Maia-3 at a 2500 rating declines a pawn that it takes at 1300. Taking it allows a mate in four, but four checks show that is not why the model declines: its choice depends on a simpler threat on the other side of the board ([13](notebooks/concepts/13_information_flow.ipynb)).
+- **Weaker players watch the last move; stronger ones see what is hanging.** On identical positions, features for "the opponent's last move landed here" fire less when Maia-3 plays as a 1900 than as an 1100, and features for "their piece here is attacked and undefended" fire more, though the moves differ little ([7](notebooks/concepts/7_rating_contrast.ipynb)).
 - **The activations mark mates that the model does not play.** On mates that human players missed in real games, a small probe on the activations picks a mating move in 62% of positions; the model's own move does in 38% to 40% ([11](notebooks/concepts/11_lookahead.ipynb), [12](notebooks/concepts/12_mate_detector.ipynb)).
 - **A negative result.** The standard attribution graph, with normalisation frozen, adds up exactly and does not predict what removing a feature does on this post-norm model ([6](notebooks/concepts/6_attribution_graphs.ipynb)).
 
@@ -36,7 +36,7 @@ All on the smallest model, `maia3-5m`, unless stated. Each links to the notebook
 
 I leaned on Claude Code as my research and coding assistant. I chose the questions and the positions, directed the experiments and reviewed the results.
 
-This work has **not** been peer-reviewed or battle-tested. I humbly welcome corrections and contributions.
+This work has **not** been peer-reviewed. Corrections and contributions are welcome.
 
 ## Experiments
 
@@ -121,4 +121,4 @@ Models: `maia3-5m` (8 layers × 8 heads, a laptop CPU is enough), `maia3-23m` (8
 
 This is an independent project. It is not affiliated with the University of Toronto CSSLab, whose model and code it studies and depends on.
 
-The code here is MIT licensed. [CSSLab/maia3](https://github.com/CSSLab/maia3) is AGPL-3 and is used as a dependency, not copied. Corrections and questions are welcome: open an issue, or reach me on [LinkedIn](https://www.linkedin.com/in/quarup/).
+The code here is MIT licensed. [CSSLab/maia3](https://github.com/CSSLab/maia3) is AGPL-3 and is used as a dependency, not copied. To get in touch, open an issue or reach me on [LinkedIn](https://www.linkedin.com/in/quarup/).
