@@ -89,10 +89,35 @@ This work has **not** been peer-reviewed. Corrections and contributions are welc
 
 ## Related work
 
-Notebook 13's method is not new. It applies ideas from work on language models to a chess model small enough to measure exhaustively, and draws the result on the board.
+The notebooks apply ideas from the work below to a chess model small enough to measure exhaustively, and draw the results on the board.
 
-- **The Maia-3 model.** Monroe, Eilender, Chalmers, Tang and Anderson, [*Chessformer: A Unified Architecture for Chess Modeling*](https://arxiv.org/abs/2605.19091), ICLR 2026.
-- **Look-ahead in a chess network.** Jenner, Kapur, Georgiev, Allen, Emmons and Russell, [*Evidence of Learned Look-Ahead in a Chess-Playing Neural Network*](https://arxiv.org/abs/2406.00877), 2024, on Leela Chess Zero. Notebooks 11 to 13 ask related questions of Maia-3. McGrath et al., [*Acquisition of Chess Knowledge in AlphaZero*](https://arxiv.org/abs/2111.09259), 2021, is the classic probing study.
+**The Maia models**
+
+- **Maia-3.** Monroe, Eilender, Chalmers, Tang and Anderson, [*Chessformer: A Unified Architecture for Chess Modeling*](https://arxiv.org/abs/2605.19091), ICLR 2026. Its architecture builds on Monroe and Chalmers, [*Mastering Chess with a Transformer Model*](https://arxiv.org/abs/2409.12272), 2024.
+- **Earlier Maia models.** McIlroy-Young, Sen, Kleinberg and Anderson, [*Aligning Superhuman AI with Human Behavior: Chess as a Model System*](https://arxiv.org/abs/2006.01855), KDD 2020; Tang, Jiao, McIlroy-Young, Kleinberg, Sen and Anderson, [*Maia-2: A Unified Model for Human-AI Alignment in Chess*](https://arxiv.org/abs/2409.20553), NeurIPS 2024; Tang et al., [*Learning to Imitate with Less: Efficient Individual Behavior Modeling in Chess*](https://arxiv.org/abs/2507.21488), 2025.
+- **The test set.** Maia-3's accuracy is reported on the test set of Zhang, Jacob, Lai, Fried and Ippolito, [*Human-aligned Chess with a Bit of Search*](https://arxiv.org/abs/2410.03893), 2024.
+
+**Interpretability of Maia**
+
+- **What the model knows against what it plays.** Jiao, Eilender, Tang and Anderson, [*Playing Dumb: How a Chess Transformer Simulates Users Across Skill Levels*](https://arxiv.org/abs/2611.03439), 2026, find that Maia-2 represents chess concepts equally well at every skill level and uses them differently. Notebooks 11 and 12 ask the same question about mates in Maia-3.
+- **Rating and depth.** Litman, [*Increasing Skill Level Recruits Deeper Attention Layers in a Frozen Chess Transformer*](https://arxiv.org/abs/2609.23917), 2026, on Maia-3. Notebook 7 repeats the measurement on knight forks and on ordinary game positions.
+
+**Interpretability of other chess networks**
+
+- **Look-ahead.** Jenner, Kapur, Georgiev, Allen, Emmons and Russell, [*Evidence of Learned Look-Ahead in a Chess-Playing Neural Network*](https://arxiv.org/abs/2406.00877), 2024, on Leela Chess Zero, and its follow-up, Cruz, [*Understanding the learned look-ahead behavior of chess neural networks*](https://arxiv.org/abs/2505.21552), 2025. Notebooks 11 to 13 ask related questions of Maia-3.
+- **Sparse dictionaries on Leela.** Lin et al., [*Tracing the Thought of a Grandmaster-level Chess-Playing Transformer*](https://arxiv.org/abs/2604.10158), 2026, use transcoders for the MLPs and a sparse dictionary for attention.
+- **Concepts.** McGrath et al., [*Acquisition of Chess Knowledge in AlphaZero*](https://arxiv.org/abs/2111.09259), 2021, is the classic probing study. Lomasov et al., [*Exploring Human-AI Conceptual Alignment through the Prism of Chess*](https://arxiv.org/abs/2510.26025), 2025.
+- **A survey of methods.** Panguel and Poupart, [*Methods for analysing Leela Chess Zero*](https://hal.science/hal-05321380/), 2025.
+
+**Sparse dictionaries (notebooks 4 to 6, 9 and 10)**
+
+- **Superposition and sparse autoencoders.** Elhage et al., [*Toy Models of Superposition*](https://arxiv.org/abs/2209.10652), 2022; Gao et al., [*Scaling and evaluating sparse autoencoders*](https://arxiv.org/abs/2406.04093), 2024 (the TopK autoencoder).
+- **Transcoders and attribution graphs.** Dunefsky, Chlenski and Nanda, [*Transcoders Find Interpretable LLM Feature Circuits*](https://arxiv.org/abs/2406.11944), NeurIPS 2024; Ameisen et al., [*Circuit Tracing: Revealing Computational Graphs in Language Models*](https://transformer-circuits.pub/2025/attribution-graphs/methods.html), 2025.
+- **Crosscoders.** Lindsey, Templeton, Marcus, Conerly, Batson and Olah, [*Sparse Crosscoders for Cross-Layer Features and Model Diffing*](https://transformer-circuits.pub/2024/crosscoders/index.html), 2024.
+- **Natural language autoencoders.** Fraser-Taliente et al., [*Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations*](https://transformer-circuits.pub/2026/nla/), 2026; Šekrst and Geld, [*Natural Language Autoencoders Identify Without Explaining*](https://arxiv.org/abs/2610.32691), 2026, on why a description that reconstructs an activation need not be faithful.
+
+**Interventions and information flow (notebooks 2 and 13)**
+
 - **Interventions on attention edges.** Geva, Bastings, Filippova and Globerson, [*Dissecting Recall of Factual Associations in Auto-Regressive Language Models*](https://arxiv.org/abs/2304.14767), EMNLP 2023, block attention between token positions and measure the effect, which is what notebook 13 does between squares.
 - **Information flow as a graph.** Ferrando and Voita, [*Information Flow Routes: Automatically Interpreting Language Models at Scale*](https://arxiv.org/abs/2403.00824), 2024. Abnar and Zuidema, [*Quantifying Attention Flow in Transformers*](https://arxiv.org/abs/2005.00928), 2020, is the earlier version built on attention weights alone.
 - **Patching and circuits.** Meng, Bau, Andonian and Belinkov, [*Locating and Editing Factual Associations in GPT*](https://arxiv.org/abs/2202.05262), NeurIPS 2022 (causal tracing); Wang et al., [*Interpretability in the Wild*](https://arxiv.org/abs/2211.00593), 2022 (path patching); Conmy et al., [*Towards Automated Circuit Discovery for Mechanistic Interpretability*](https://arxiv.org/abs/2304.14997), NeurIPS 2023; Syed, Rager and Conmy, [*Attribution Patching Outperforms Automated Circuit Discovery*](https://arxiv.org/abs/2310.10348), 2023 (the gradient shortcut of notebooks 2 and 13).
